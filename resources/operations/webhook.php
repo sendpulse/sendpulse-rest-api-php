@@ -48,7 +48,7 @@ return [
     'webhook.webhooks.getWebhookLogs' => [
         'method' => 'GET',
         'path'   => '/webhooks/{webhook}/logs',
-        'params' => ['limit' => 'int', 'cursor' => 'mixed', 'webhook' => 'string!'],
+        'params' => ['limit' => 'int', 'cursor' => 'string', 'webhook' => 'string!'],
     ],
     'webhook.webhooks.getWebhooks' => [
         'method' => 'GET',

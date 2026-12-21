@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "viber-chatbot" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 39 operations.
+ * Regenerate with the sdk-generator. 48 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
@@ -25,6 +25,16 @@ return [
         'path'   => '/viber/chatbots/bots',
         'params' => [],
     ],
+    'viber-chatbot.campaigns.estimateCampaign' => [
+        'method' => 'POST',
+        'path'   => '/viber/chatbots/campaigns/estimate',
+        'params' => [],
+    ],
+    'viber-chatbot.campaigns.filterCampaigns' => [
+        'method' => 'POST',
+        'path'   => '/viber/chatbots/campaigns/filter',
+        'params' => [],
+    ],
     'viber-chatbot.campaigns.getCampaignRecipients' => [
         'method' => 'GET',
         'path'   => '/viber/chatbots/campaigns/recipients',
@@ -34,6 +44,11 @@ return [
         'method' => 'GET',
         'path'   => '/viber/chatbots/campaigns/report',
         'params' => ['id' => 'string!'],
+    ],
+    'viber-chatbot.campaigns.getCampaigns' => [
+        'method' => 'GET',
+        'path'   => '/viber/chatbots/campaigns',
+        'params' => [],
     ],
     'viber-chatbot.campaigns.sendCampaign' => [
         'method' => 'POST',
@@ -175,6 +190,26 @@ return [
         'path'   => '/viber/chatbots/contacts/updateNote',
         'params' => [],
     ],
+    'viber-chatbot.flows.createFlow' => [
+        'method' => 'POST',
+        'path'   => '/viber/chatbots/flows/create',
+        'params' => [],
+    ],
+    'viber-chatbot.flows.getFlow' => [
+        'method' => 'GET',
+        'path'   => '/viber/chatbots/flows/get',
+        'params' => ['bot_id' => 'string!', 'flow_id' => 'string!'],
+    ],
+    'viber-chatbot.flows.getFlowBlockSchema' => [
+        'method' => 'GET',
+        'path'   => '/viber/chatbots/flows/blockSchema',
+        'params' => ['type' => 'string!', 'kinds' => 'string', 'action' => 'string', 'v' => 'int'],
+    ],
+    'viber-chatbot.flows.getFlowSchema' => [
+        'method' => 'GET',
+        'path'   => '/viber/chatbots/flows/schema',
+        'params' => ['v' => 'int'],
+    ],
     'viber-chatbot.flows.getFlows' => [
         'method' => 'GET',
         'path'   => '/viber/chatbots/flows',
@@ -190,6 +225,11 @@ return [
         'path'   => '/viber/chatbots/flows/runByTrigger',
         'params' => [],
     ],
+    'viber-chatbot.flows.updateFlow' => [
+        'method' => 'POST',
+        'path'   => '/viber/chatbots/flows/update',
+        'params' => [],
+    ],
     'viber-chatbot.tags.getTags' => [
         'method' => 'GET',
         'path'   => '/viber/chatbots/tags',
@@ -199,6 +239,11 @@ return [
         'method' => 'GET',
         'path'   => '/viber/chatbots/triggers',
         'params' => ['bot_id' => 'string!'],
+    ],
+    'viber-chatbot.variables.createVariable' => [
+        'method' => 'POST',
+        'path'   => '/viber/chatbots/variables/create',
+        'params' => [],
     ],
     'viber-chatbot.variables.getVariables' => [
         'method' => 'GET',
