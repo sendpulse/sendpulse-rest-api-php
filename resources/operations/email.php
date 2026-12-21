@@ -4,12 +4,17 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "email" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 55 operations.
+ * Regenerate with the sdk-generator. 56 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
 
 return [
+    'email.account.getUserInfo' => [
+        'method' => 'GET',
+        'path'   => '/user/info',
+        'params' => [],
+    ],
     'email.balance.getBalance' => [
         'method' => 'GET',
         'path'   => '/balance',

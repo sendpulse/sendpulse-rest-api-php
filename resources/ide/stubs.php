@@ -1,7 +1,7 @@
 <?php
 
 // GENERATED IDE/PHPStan stubs — not autoloaded at runtime. Do not edit by hand.
-// Regenerate with generate-stubs.php. 803 operations.
+// Regenerate with generate-stubs.php. 876 operations.
 
 namespace Sendpulse\RestApi\Stub {
     /**
@@ -96,6 +96,7 @@ namespace Sendpulse\RestApi\Stub {
     }
 
     /**
+     * @property-read Email\Account $account
      * @property-read Email\Balance $balance
      * @property-read Email\Blacklist $blacklist
      * @property-read Email\Campaigns $campaigns
@@ -880,14 +881,14 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * POST /crm/v1/boards/{boardId}/steps
-         * @param array{boardId: string, ...} $params
+         * @param array{boardId: int, ...} $params
          * @return array<mixed>
          */
         public function createBoardStep(array $params): array {}
 
         /**
          * GET /crm/v1/boards/{boardId}
-         * @param array{boardId: string, ...} $params
+         * @param array{boardId: int, ...} $params
          * @return array<mixed>
          */
         public function getBoard(array $params): array {}
@@ -908,7 +909,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * PUT /crm/v1/boards/{boardId}
-         * @param array{boardId: string, ...} $params
+         * @param array{boardId: int, ...} $params
          * @return array<mixed>
          */
         public function updateBoard(array $params): array {}
@@ -939,21 +940,21 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * POST /crm/v1/contacts/{contactId}/comments
-         * @param array{contactId: string, ...} $params
+         * @param array{contactId: int, ...} $params
          * @return array<mixed>
          */
         public function createContactComment(array $params): array {}
 
         /**
          * POST /crm/v1/deals/{dealId}/comments
-         * @param array{dealId: string, ...} $params
+         * @param array{dealId: int, ...} $params
          * @return array<mixed>
          */
         public function createDealComment(array $params): array {}
 
         /**
          * POST /crm/v1/tasks/{taskId}/comments
-         * @param array{taskId: string, ...} $params
+         * @param array{taskId: int, ...} $params
          * @return array<mixed>
          */
         public function createTaskComment(array $params): array {}
@@ -1440,7 +1441,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * GET /crm/v1/contacts/{contactId}
-         * @param array{contactId: string, ...} $params
+         * @param array{contactId: int, ...} $params
          * @return array<mixed>
          */
         public function getContact(array $params): array {}
@@ -1475,7 +1476,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * GET /crm/v1/contacts/{contactId}/deals
-         * @param array{contactId: string, ...} $params
+         * @param array{contactId: int, ...} $params
          * @return array<mixed>
          */
         public function listContactDeals(array $params): array {}
@@ -1503,7 +1504,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * PUT /crm/v1/contacts/{contactId}
-         * @param array{contactId: string, ...} $params
+         * @param array{contactId: int, ...} $params
          * @return array<mixed>
          */
         public function updateContact(array $params): array {}
@@ -1638,7 +1639,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * GET /crm/v1/deals/{dealId}/contacts
-         * @param array{dealId: string, ...} $params
+         * @param array{dealId: int, ...} $params
          * @return array<mixed>
          */
         public function listDealContacts(array $params): array {}
@@ -1724,7 +1725,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
     {
         /**
          * POST /crm/v1/deals/{dealId}/change-pipeline
-         * @param array{dealId: string, ...} $params
+         * @param array{dealId: int, ...} $params
          * @return array<mixed>
          */
         public function changeDealPipeline(array $params): array {}
@@ -1752,7 +1753,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * GET /crm/v1/deals/{dealId}
-         * @param array{dealId: string, ...} $params
+         * @param array{dealId: int, ...} $params
          * @return array<mixed>
          */
         public function getDeal(array $params): array {}
@@ -1780,7 +1781,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * PUT /crm/v1/deals/{dealId}
-         * @param array{dealId: string, ...} $params
+         * @param array{dealId: int, ...} $params
          * @return array<mixed>
          */
         public function updateDeal(array $params): array {}
@@ -1949,7 +1950,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
     {
         /**
          * POST /crm/v1/pipelines/{pipelineId}/steps
-         * @param array{pipelineId: string, ...} $params
+         * @param array{pipelineId: int, ...} $params
          * @return array<mixed>
          */
         public function createPipelineStep(array $params): array {}
@@ -2317,7 +2318,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * GET /crm/v1/tasks/{taskId}
-         * @param array{taskId: string, ...} $params
+         * @param array{taskId: int, ...} $params
          * @return array<mixed>
          */
         public function getTask(array $params): array {}
@@ -2352,7 +2353,7 @@ namespace Sendpulse\RestApi\Stub\Crm {
 
         /**
          * PUT /crm/v1/tasks/{taskId}
-         * @param array{taskId: string, ...} $params
+         * @param array{taskId: int, ...} $params
          * @return array<mixed>
          */
         public function updateTask(array $params): array {}
@@ -2963,6 +2964,16 @@ namespace Sendpulse\RestApi\Stub\Edu {
 }
 
 namespace Sendpulse\RestApi\Stub\Email {
+    class Account
+    {
+        /**
+         * GET /user/info
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getUserInfo(array $params = []): array {}
+    }
+
     class Balance
     {
         /**
@@ -3404,6 +3415,20 @@ namespace Sendpulse\RestApi\Stub\Facebook {
     class Campaigns
     {
         /**
+         * POST /messenger/campaigns/estimate
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function estimateCampaign(array $params = []): array {}
+
+        /**
+         * POST /messenger/campaigns/filter
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function filterCampaigns(array $params = []): array {}
+
+        /**
          * GET /messenger/campaigns/recipients
          * @param array{id: string, ...} $params
          * @return array<mixed>
@@ -3416,6 +3441,13 @@ namespace Sendpulse\RestApi\Stub\Facebook {
          * @return array<mixed>
          */
         public function getCampaignReport(array $params): array {}
+
+        /**
+         * GET /messenger/campaigns
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getCampaigns(array $params = []): array {}
 
         /**
          * POST /messenger/campaigns/send
@@ -3644,6 +3676,34 @@ namespace Sendpulse\RestApi\Stub\Facebook {
     class Flows
     {
         /**
+         * POST /messenger/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /messenger/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /messenger/flows/blockSchema
+         * @param array{type: string, kinds?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /messenger/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /messenger/flows
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -3663,6 +3723,13 @@ namespace Sendpulse\RestApi\Stub\Facebook {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /messenger/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
@@ -3711,6 +3778,13 @@ namespace Sendpulse\RestApi\Stub\Facebook {
 
     class Variables
     {
+        /**
+         * POST /messenger/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /messenger/variables
          * @param array{bot_id: string, ...} $params
@@ -3822,6 +3896,20 @@ namespace Sendpulse\RestApi\Stub\Instagram {
     class Campaigns
     {
         /**
+         * POST /instagram/campaigns/estimate
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function estimateCampaign(array $params = []): array {}
+
+        /**
+         * POST /instagram/campaigns/filter
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function filterCampaigns(array $params = []): array {}
+
+        /**
          * GET /instagram/campaigns/recipients
          * @param array{id: string, ...} $params
          * @return array<mixed>
@@ -3834,6 +3922,13 @@ namespace Sendpulse\RestApi\Stub\Instagram {
          * @return array<mixed>
          */
         public function getCampaignReport(array $params): array {}
+
+        /**
+         * GET /instagram/campaigns
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getCampaigns(array $params = []): array {}
 
         /**
          * POST /instagram/campaigns/send
@@ -4010,6 +4105,13 @@ namespace Sendpulse\RestApi\Stub\Instagram {
         public function sendMessages(array $params = []): array {}
 
         /**
+         * POST /instagram/contacts/sendTyping
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function sendTyping(array $params = []): array {}
+
+        /**
          * POST /instagram/contacts/setPauseAutomation
          * @param array<string, mixed> $params
          * @return array<mixed>
@@ -4048,6 +4150,34 @@ namespace Sendpulse\RestApi\Stub\Instagram {
     class Flows
     {
         /**
+         * POST /instagram/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /instagram/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /instagram/flows/blockSchema
+         * @param array{type: string, kinds?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /instagram/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /instagram/flows
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -4067,6 +4197,13 @@ namespace Sendpulse\RestApi\Stub\Instagram {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /instagram/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
@@ -4091,6 +4228,13 @@ namespace Sendpulse\RestApi\Stub\Instagram {
 
     class Variables
     {
+        /**
+         * POST /instagram/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /instagram/variables
          * @param array{bot_id: string, ...} $params
@@ -4333,6 +4477,34 @@ namespace Sendpulse\RestApi\Stub\LiveChat {
     class Flows
     {
         /**
+         * POST /live-chat/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /live-chat/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /live-chat/flows/blockSchema
+         * @param array{type: string, kinds?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /live-chat/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /live-chat/flows
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -4352,6 +4524,13 @@ namespace Sendpulse\RestApi\Stub\LiveChat {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /live-chat/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
@@ -4376,6 +4555,13 @@ namespace Sendpulse\RestApi\Stub\LiveChat {
 
     class Variables
     {
+        /**
+         * POST /live-chat/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /live-chat/variables
          * @param array{bot_id: string, ...} $params
@@ -4515,7 +4701,7 @@ namespace Sendpulse\RestApi\Stub\Sms {
     {
         /**
          * GET /sms/campaigns/cost
-         * @param array{addressBookId?: int, phones?: array, body: string, sender: string, route?: mixed, ...} $params
+         * @param array{addressBookId?: int, phones?: array, body: string, sender: string, route?: mixed, unsubscribe_link?: bool, unsubscribe_lang?: string, ...} $params
          * @return array<mixed>
          */
         public function calculateSmsCost(array $params): array {}
@@ -4526,6 +4712,13 @@ namespace Sendpulse\RestApi\Stub\Sms {
          * @return array<mixed>
          */
         public function cancelSmsCampaign(array $params): array {}
+
+        /**
+         * GET /sms/campaigns/check_available_by_price
+         * @param array{sender: string, body: string, addressBookId?: int, phones?: array, ...} $params
+         * @return array<mixed>
+         */
+        public function checkSmsBalanceForCampaign(array $params): array {}
 
         /**
          * POST /sms/campaigns
@@ -4543,7 +4736,7 @@ namespace Sendpulse\RestApi\Stub\Sms {
 
         /**
          * GET /sms/campaigns/info/{id}
-         * @param array{id: int, ...} $params
+         * @param array{id: int, cur?: string, ...} $params
          * @return array<mixed>
          */
         public function getSmsCampaignInfo(array $params): array {}
@@ -4556,11 +4749,25 @@ namespace Sendpulse\RestApi\Stub\Sms {
         public function getSmsCampaigns(array $params = []): array {}
 
         /**
+         * GET /sms/campaigns/list_by_phone
+         * @param array{phone: string, limit?: int, offset?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getSmsCampaignsByPhone(array $params): array {}
+
+        /**
          * POST /sms/send
          * @param array<string, mixed> $params
          * @return array<mixed>
          */
         public function sendSmsToNumbers(array $params = []): array {}
+
+        /**
+         * POST /sms/transactional
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function sendSmsTransactional(array $params = []): array {}
     }
 
     class Compliance
@@ -4578,6 +4785,13 @@ namespace Sendpulse\RestApi\Stub\Sms {
          * @return array<mixed>
          */
         public function getSmsBlacklist(array $params = []): array {}
+
+        /**
+         * GET /sms/black_list/by_numbers
+         * @param array{phones: array, ...} $params
+         * @return array<mixed>
+         */
+        public function getSmsBlacklistByNumbers(array $params): array {}
 
         /**
          * DELETE /sms/black_list
@@ -4814,6 +5028,20 @@ namespace Sendpulse\RestApi\Stub\Telegram {
     class Campaigns
     {
         /**
+         * POST /telegram/campaigns/estimate
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function estimateCampaign(array $params = []): array {}
+
+        /**
+         * POST /telegram/campaigns/filter
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function filterCampaigns(array $params = []): array {}
+
+        /**
          * GET /telegram/campaigns/recipients
          * @param array{id: string, ...} $params
          * @return array<mixed>
@@ -4828,6 +5056,13 @@ namespace Sendpulse\RestApi\Stub\Telegram {
         public function getCampaignReport(array $params): array {}
 
         /**
+         * GET /telegram/campaigns
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getCampaigns(array $params = []): array {}
+
+        /**
          * POST /telegram/campaigns/send
          * @param array<string, mixed> $params
          * @return array<mixed>
@@ -4839,7 +5074,7 @@ namespace Sendpulse\RestApi\Stub\Telegram {
     {
         /**
          * GET /telegram/chats/messages
-         * @param array{contact_id: string, ...} $params
+         * @param array{contact_id: string, size?: int, skip?: int, ...} $params
          * @return array<mixed>
          */
         public function getChatMessages(array $params): array {}
@@ -4975,7 +5210,7 @@ namespace Sendpulse\RestApi\Stub\Telegram {
 
         /**
          * GET /telegram/contacts/getByVariable
-         * @param array{variable_id?: string, variable_name?: string, bot_id?: string, variable_value: string, ...} $params
+         * @param array{variable_id?: string, variable_name?: string, bot_id?: string, variable_value: string, size?: int, skip?: int, ...} $params
          * @return array<mixed>
          */
         public function getContactsByVariable(array $params): array {}
@@ -5061,8 +5296,36 @@ namespace Sendpulse\RestApi\Stub\Telegram {
     class Flows
     {
         /**
+         * POST /telegram/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /telegram/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /telegram/flows/blockSchema
+         * @param array{type: string, kinds?: string, buttons?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /telegram/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /telegram/flows
-         * @param array{bot_id: string, ...} $params
+         * @param array{bot_id: string, size?: int, skip?: int, ...} $params
          * @return array<mixed>
          */
         public function getFlows(array $params): array {}
@@ -5080,13 +5343,20 @@ namespace Sendpulse\RestApi\Stub\Telegram {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /telegram/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
     {
         /**
          * GET /telegram/tags
-         * @param array{bot_id: string, ...} $params
+         * @param array{bot_id: string, size?: int, skip?: int, ...} $params
          * @return array<mixed>
          */
         public function getTags(array $params): array {}
@@ -5104,6 +5374,13 @@ namespace Sendpulse\RestApi\Stub\Telegram {
 
     class Variables
     {
+        /**
+         * POST /telegram/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /telegram/variables
          * @param array{bot_id: string, ...} $params
@@ -5144,6 +5421,20 @@ namespace Sendpulse\RestApi\Stub\Tiktok {
     class Campaigns
     {
         /**
+         * POST /tiktok/campaigns/estimate
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function estimateCampaign(array $params = []): array {}
+
+        /**
+         * POST /tiktok/campaigns/filter
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function filterCampaigns(array $params = []): array {}
+
+        /**
          * GET /tiktok/campaigns/recipients
          * @param array{id: string, ...} $params
          * @return array<mixed>
@@ -5156,6 +5447,13 @@ namespace Sendpulse\RestApi\Stub\Tiktok {
          * @return array<mixed>
          */
         public function getCampaignReport(array $params): array {}
+
+        /**
+         * GET /tiktok/campaigns
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getCampaigns(array $params = []): array {}
 
         /**
          * POST /tiktok/campaigns/send
@@ -5363,6 +5661,34 @@ namespace Sendpulse\RestApi\Stub\Tiktok {
     class Flows
     {
         /**
+         * POST /tiktok/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /tiktok/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /tiktok/flows/blockSchema
+         * @param array{type: string, kinds?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /tiktok/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /tiktok/flows
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -5382,6 +5708,13 @@ namespace Sendpulse\RestApi\Stub\Tiktok {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /tiktok/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
@@ -5406,6 +5739,13 @@ namespace Sendpulse\RestApi\Stub\Tiktok {
 
     class Variables
     {
+        /**
+         * POST /tiktok/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /tiktok/variables
          * @param array{bot_id: string, ...} $params
@@ -5500,6 +5840,20 @@ namespace Sendpulse\RestApi\Stub\Viber {
         public function createViberCampaign(array $params = []): array {}
 
         /**
+         * GET /v2/viber-service/ab-tests/{id}
+         * @param array{id: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getViberAbTest(array $params): array {}
+
+        /**
+         * GET /v2/viber-service/ab-tests/by-task/{taskId}
+         * @param array{taskId: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getViberAbTestByCampaign(array $params): array {}
+
+        /**
          * GET /viber/task/{id}
          * @param array{id: int, ...} $params
          * @return array<mixed>
@@ -5508,7 +5862,7 @@ namespace Sendpulse\RestApi\Stub\Viber {
 
         /**
          * GET /viber/task
-         * @param array{limit?: int, offset?: int, ...} $params
+         * @param array{limit?: int, offset?: int, order_by?: string, ...} $params
          * @return array<mixed>
          */
         public function getViberCampaigns(array $params = []): array {}
@@ -5519,6 +5873,13 @@ namespace Sendpulse\RestApi\Stub\Viber {
          * @return array<mixed>
          */
         public function getViberRecipients(array $params): array {}
+
+        /**
+         * POST /v2/viber-service/ab-tests/{id}/winner
+         * @param array{id: int, ...} $params
+         * @return array<mixed>
+         */
+        public function setViberAbTestWinner(array $params): array {}
     }
 
     class Compliance
@@ -5556,10 +5917,17 @@ namespace Sendpulse\RestApi\Stub\Viber {
 
         /**
          * GET /viber/senders
-         * @param array<string, mixed> $params
+         * @param array{limit?: int, offset?: int, ...} $params
          * @return array<mixed>
          */
         public function getViberSenders(array $params = []): array {}
+
+        /**
+         * GET /v2/viber-service/user-templates/list
+         * @param array{sender_id?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getViberTemplates(array $params = []): array {}
     }
 }
 
@@ -5594,6 +5962,20 @@ namespace Sendpulse\RestApi\Stub\ViberChatbot {
     class Campaigns
     {
         /**
+         * POST /viber/chatbots/campaigns/estimate
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function estimateCampaign(array $params = []): array {}
+
+        /**
+         * POST /viber/chatbots/campaigns/filter
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function filterCampaigns(array $params = []): array {}
+
+        /**
          * GET /viber/chatbots/campaigns/recipients
          * @param array{id: string, ...} $params
          * @return array<mixed>
@@ -5606,6 +5988,13 @@ namespace Sendpulse\RestApi\Stub\ViberChatbot {
          * @return array<mixed>
          */
         public function getCampaignReport(array $params): array {}
+
+        /**
+         * GET /viber/chatbots/campaigns
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getCampaigns(array $params = []): array {}
 
         /**
          * POST /viber/chatbots/campaigns/send
@@ -5813,6 +6202,34 @@ namespace Sendpulse\RestApi\Stub\ViberChatbot {
     class Flows
     {
         /**
+         * POST /viber/chatbots/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /viber/chatbots/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /viber/chatbots/flows/blockSchema
+         * @param array{type: string, kinds?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /viber/chatbots/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /viber/chatbots/flows
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -5832,6 +6249,13 @@ namespace Sendpulse\RestApi\Stub\ViberChatbot {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /viber/chatbots/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
@@ -5856,6 +6280,13 @@ namespace Sendpulse\RestApi\Stub\ViberChatbot {
 
     class Variables
     {
+        /**
+         * POST /viber/chatbots/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /viber/chatbots/variables
          * @param array{bot_id: string, ...} $params
@@ -6013,7 +6444,7 @@ namespace Sendpulse\RestApi\Stub\Webhook {
 
         /**
          * GET /webhooks/{webhook}/logs
-         * @param array{limit?: int, cursor?: mixed, webhook: string, ...} $params
+         * @param array{limit?: int, cursor?: string, webhook: string, ...} $params
          * @return array<mixed>
          */
         public function getWebhookLogs(array $params): array {}
@@ -6083,6 +6514,13 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
     class Bots
     {
         /**
+         * GET /whatsapp/bots/routingRoles
+         * @param array{bot_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getBotRoutingRoles(array $params): array {}
+
+        /**
          * GET /whatsapp/bots/statistics
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -6100,6 +6538,20 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
     class Campaigns
     {
         /**
+         * POST /whatsapp/campaigns/estimate
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function estimateCampaign(array $params = []): array {}
+
+        /**
+         * POST /whatsapp/campaigns/filter
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function filterCampaigns(array $params = []): array {}
+
+        /**
          * GET /whatsapp/campaigns/recipients
          * @param array{id: string, ...} $params
          * @return array<mixed>
@@ -6112,6 +6564,13 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
          * @return array<mixed>
          */
         public function getCampaignReport(array $params): array {}
+
+        /**
+         * GET /whatsapp/campaigns
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function getCampaigns(array $params = []): array {}
 
         /**
          * POST /whatsapp/campaigns/send
@@ -6295,11 +6754,25 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
         public function openContactChat(array $params = []): array {}
 
         /**
+         * POST /whatsapp/contacts/passThread
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function passContactThread(array $params = []): array {}
+
+        /**
          * POST /whatsapp/contacts/react
          * @param array<string, mixed> $params
          * @return array<mixed>
          */
         public function reactToMessage(array $params = []): array {}
+
+        /**
+         * POST /whatsapp/contacts/releaseThread
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function releaseContactThread(array $params = []): array {}
 
         /**
          * POST /whatsapp/contacts/send
@@ -6382,6 +6855,34 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
     class Flows
     {
         /**
+         * POST /whatsapp/flows/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createFlow(array $params = []): array {}
+
+        /**
+         * GET /whatsapp/flows/get
+         * @param array{bot_id: string, flow_id: string, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlow(array $params): array {}
+
+        /**
+         * GET /whatsapp/flows/blockSchema
+         * @param array{type: string, kinds?: string, action?: string, v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowBlockSchema(array $params): array {}
+
+        /**
+         * GET /whatsapp/flows/schema
+         * @param array{v?: int, ...} $params
+         * @return array<mixed>
+         */
+        public function getFlowSchema(array $params = []): array {}
+
+        /**
          * GET /whatsapp/flows
          * @param array{bot_id: string, ...} $params
          * @return array<mixed>
@@ -6401,6 +6902,13 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
          * @return array<mixed>
          */
         public function runFlowByTrigger(array $params = []): array {}
+
+        /**
+         * POST /whatsapp/flows/update
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function updateFlow(array $params = []): array {}
     }
 
     class Tags
@@ -6449,6 +6957,13 @@ namespace Sendpulse\RestApi\Stub\Whatsapp {
 
     class Variables
     {
+        /**
+         * POST /whatsapp/variables/create
+         * @param array<string, mixed> $params
+         * @return array<mixed>
+         */
+        public function createVariable(array $params = []): array {}
+
         /**
          * GET /whatsapp/variables
          * @param array{bot_id: string, ...} $params

@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [4.2.0] — 2026-12-21
+
+### Added
+- New endpoints across messenger services (facebook, instagram, telegram, tiktok,
+  viber-chatbot, whatsapp, live-chat): **flow builder** (`createFlow`, `getFlow`,
+  `updateFlow`, `getFlowSchema`, `getFlowBlockSchema`, `createVariable`) and
+  **campaign** methods (`getCampaigns`, `filterCampaigns`, `estimateCampaign`).
+- **sms**: `sendSmsTransactional`, `checkSmsBalanceForCampaign`,
+  `getSmsBlacklistByNumbers`, `getSmsCampaignsByPhone`.
+- **viber**: `getViberTemplates` and A/B-test methods (`getViberAbTest`,
+  `getViberAbTestByCampaign`, `setViberAbTestWinner`).
+- **bulk-email**: `getUserInfo`.
+- The operation map now covers **876 operations** across all 20 services.
+
 ## [4.1.0] — 2026-11-13
 
 ### Added

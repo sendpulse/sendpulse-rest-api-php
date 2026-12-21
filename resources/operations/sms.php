@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "sms" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 18 operations.
+ * Regenerate with the sdk-generator. 22 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
@@ -13,12 +13,17 @@ return [
     'sms.campaigns.calculateSmsCost' => [
         'method' => 'GET',
         'path'   => '/sms/campaigns/cost',
-        'params' => ['addressBookId' => 'int', 'phones' => 'array', 'body' => 'string!', 'sender' => 'string!', 'route' => 'mixed'],
+        'params' => ['addressBookId' => 'int', 'phones' => 'array', 'body' => 'string!', 'sender' => 'string!', 'route' => 'mixed', 'unsubscribe_link' => 'bool', 'unsubscribe_lang' => 'string'],
     ],
     'sms.campaigns.cancelSmsCampaign' => [
         'method' => 'PUT',
         'path'   => '/sms/campaigns/cancel/{id}',
         'params' => ['id' => 'int!'],
+    ],
+    'sms.campaigns.checkSmsBalanceForCampaign' => [
+        'method' => 'GET',
+        'path'   => '/sms/campaigns/check_available_by_price',
+        'params' => ['sender' => 'string!', 'body' => 'string!', 'addressBookId' => 'int', 'phones' => 'array'],
     ],
     'sms.campaigns.createSmsCampaign' => [
         'method' => 'POST',
@@ -33,16 +38,26 @@ return [
     'sms.campaigns.getSmsCampaignInfo' => [
         'method' => 'GET',
         'path'   => '/sms/campaigns/info/{id}',
-        'params' => ['id' => 'int!'],
+        'params' => ['id' => 'int!', 'cur' => 'string'],
     ],
     'sms.campaigns.getSmsCampaigns' => [
         'method' => 'GET',
         'path'   => '/sms/campaigns/list',
         'params' => ['dateFrom' => 'string', 'dateTo' => 'string'],
     ],
+    'sms.campaigns.getSmsCampaignsByPhone' => [
+        'method' => 'GET',
+        'path'   => '/sms/campaigns/list_by_phone',
+        'params' => ['phone' => 'string!', 'limit' => 'int', 'offset' => 'int'],
+    ],
     'sms.campaigns.sendSmsToNumbers' => [
         'method' => 'POST',
         'path'   => '/sms/send',
+        'params' => [],
+    ],
+    'sms.campaigns.sendSmsTransactional' => [
+        'method' => 'POST',
+        'path'   => '/sms/transactional',
         'params' => [],
     ],
     'sms.compliance.addSmsBlacklist' => [
@@ -54,6 +69,11 @@ return [
         'method' => 'GET',
         'path'   => '/sms/black_list',
         'params' => [],
+    ],
+    'sms.compliance.getSmsBlacklistByNumbers' => [
+        'method' => 'GET',
+        'path'   => '/sms/black_list/by_numbers',
+        'params' => ['phones' => 'array!'],
     ],
     'sms.compliance.removeSmsBlacklist' => [
         'method' => 'DELETE',

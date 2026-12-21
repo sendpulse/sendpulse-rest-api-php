@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "facebook" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 45 operations.
+ * Regenerate with the sdk-generator. 54 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
@@ -25,6 +25,16 @@ return [
         'path'   => '/messenger/bots',
         'params' => [],
     ],
+    'facebook.campaigns.estimateCampaign' => [
+        'method' => 'POST',
+        'path'   => '/messenger/campaigns/estimate',
+        'params' => [],
+    ],
+    'facebook.campaigns.filterCampaigns' => [
+        'method' => 'POST',
+        'path'   => '/messenger/campaigns/filter',
+        'params' => [],
+    ],
     'facebook.campaigns.getCampaignRecipients' => [
         'method' => 'GET',
         'path'   => '/messenger/campaigns/recipients',
@@ -34,6 +44,11 @@ return [
         'method' => 'GET',
         'path'   => '/messenger/campaigns/report',
         'params' => ['id' => 'string!'],
+    ],
+    'facebook.campaigns.getCampaigns' => [
+        'method' => 'GET',
+        'path'   => '/messenger/campaigns',
+        'params' => [],
     ],
     'facebook.campaigns.sendCampaign' => [
         'method' => 'POST',
@@ -190,6 +205,26 @@ return [
         'path'   => '/messenger/contacts/updateNote',
         'params' => [],
     ],
+    'facebook.flows.createFlow' => [
+        'method' => 'POST',
+        'path'   => '/messenger/flows/create',
+        'params' => [],
+    ],
+    'facebook.flows.getFlow' => [
+        'method' => 'GET',
+        'path'   => '/messenger/flows/get',
+        'params' => ['bot_id' => 'string!', 'flow_id' => 'string!'],
+    ],
+    'facebook.flows.getFlowBlockSchema' => [
+        'method' => 'GET',
+        'path'   => '/messenger/flows/blockSchema',
+        'params' => ['type' => 'string!', 'kinds' => 'string', 'action' => 'string', 'v' => 'int'],
+    ],
+    'facebook.flows.getFlowSchema' => [
+        'method' => 'GET',
+        'path'   => '/messenger/flows/schema',
+        'params' => ['v' => 'int'],
+    ],
     'facebook.flows.getFlows' => [
         'method' => 'GET',
         'path'   => '/messenger/flows',
@@ -203,6 +238,11 @@ return [
     'facebook.flows.runFlowByTrigger' => [
         'method' => 'POST',
         'path'   => '/messenger/flows/runByTrigger',
+        'params' => [],
+    ],
+    'facebook.flows.updateFlow' => [
+        'method' => 'POST',
+        'path'   => '/messenger/flows/update',
         'params' => [],
     ],
     'facebook.tags.getTags' => [
@@ -229,6 +269,11 @@ return [
         'method' => 'GET',
         'path'   => '/messenger/triggers',
         'params' => ['bot_id' => 'string!'],
+    ],
+    'facebook.variables.createVariable' => [
+        'method' => 'POST',
+        'path'   => '/messenger/variables/create',
+        'params' => [],
     ],
     'facebook.variables.getVariables' => [
         'method' => 'GET',

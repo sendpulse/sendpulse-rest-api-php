@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "tiktok" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 39 operations.
+ * Regenerate with the sdk-generator. 48 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
@@ -25,6 +25,16 @@ return [
         'path'   => '/tiktok/bots',
         'params' => [],
     ],
+    'tiktok.campaigns.estimateCampaign' => [
+        'method' => 'POST',
+        'path'   => '/tiktok/campaigns/estimate',
+        'params' => [],
+    ],
+    'tiktok.campaigns.filterCampaigns' => [
+        'method' => 'POST',
+        'path'   => '/tiktok/campaigns/filter',
+        'params' => [],
+    ],
     'tiktok.campaigns.getCampaignRecipients' => [
         'method' => 'GET',
         'path'   => '/tiktok/campaigns/recipients',
@@ -34,6 +44,11 @@ return [
         'method' => 'GET',
         'path'   => '/tiktok/campaigns/report',
         'params' => ['id' => 'string!'],
+    ],
+    'tiktok.campaigns.getCampaigns' => [
+        'method' => 'GET',
+        'path'   => '/tiktok/campaigns',
+        'params' => [],
     ],
     'tiktok.campaigns.sendCampaign' => [
         'method' => 'POST',
@@ -175,6 +190,26 @@ return [
         'path'   => '/tiktok/contacts/updateNote',
         'params' => [],
     ],
+    'tiktok.flows.createFlow' => [
+        'method' => 'POST',
+        'path'   => '/tiktok/flows/create',
+        'params' => [],
+    ],
+    'tiktok.flows.getFlow' => [
+        'method' => 'GET',
+        'path'   => '/tiktok/flows/get',
+        'params' => ['bot_id' => 'string!', 'flow_id' => 'string!'],
+    ],
+    'tiktok.flows.getFlowBlockSchema' => [
+        'method' => 'GET',
+        'path'   => '/tiktok/flows/blockSchema',
+        'params' => ['type' => 'string!', 'kinds' => 'string', 'action' => 'string', 'v' => 'int'],
+    ],
+    'tiktok.flows.getFlowSchema' => [
+        'method' => 'GET',
+        'path'   => '/tiktok/flows/schema',
+        'params' => ['v' => 'int'],
+    ],
     'tiktok.flows.getFlows' => [
         'method' => 'GET',
         'path'   => '/tiktok/flows',
@@ -190,6 +225,11 @@ return [
         'path'   => '/tiktok/flows/runByTrigger',
         'params' => [],
     ],
+    'tiktok.flows.updateFlow' => [
+        'method' => 'POST',
+        'path'   => '/tiktok/flows/update',
+        'params' => [],
+    ],
     'tiktok.tags.getTags' => [
         'method' => 'GET',
         'path'   => '/tiktok/tags',
@@ -199,6 +239,11 @@ return [
         'method' => 'GET',
         'path'   => '/tiktok/triggers',
         'params' => ['bot_id' => 'string!'],
+    ],
+    'tiktok.variables.createVariable' => [
+        'method' => 'POST',
+        'path'   => '/tiktok/variables/create',
+        'params' => [],
     ],
     'tiktok.variables.getVariables' => [
         'method' => 'GET',

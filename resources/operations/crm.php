@@ -48,12 +48,12 @@ return [
     'crm.boards.createBoardStep' => [
         'method' => 'POST',
         'path'   => '/crm/v1/boards/{boardId}/steps',
-        'params' => ['boardId' => 'string!'],
+        'params' => ['boardId' => 'int!'],
     ],
     'crm.boards.getBoard' => [
         'method' => 'GET',
         'path'   => '/crm/v1/boards/{boardId}',
-        'params' => ['boardId' => 'string!'],
+        'params' => ['boardId' => 'int!'],
     ],
     'crm.boards.listBoardAttributes' => [
         'method' => 'GET',
@@ -68,7 +68,7 @@ return [
     'crm.boards.updateBoard' => [
         'method' => 'PUT',
         'path'   => '/crm/v1/boards/{boardId}',
-        'params' => ['boardId' => 'string!'],
+        'params' => ['boardId' => 'int!'],
     ],
     'crm.boards.updateBoardAttribute' => [
         'method' => 'PUT',
@@ -88,17 +88,17 @@ return [
     'crm.comments.createContactComment' => [
         'method' => 'POST',
         'path'   => '/crm/v1/contacts/{contactId}/comments',
-        'params' => ['contactId' => 'string!'],
+        'params' => ['contactId' => 'int!'],
     ],
     'crm.comments.createDealComment' => [
         'method' => 'POST',
         'path'   => '/crm/v1/deals/{dealId}/comments',
-        'params' => ['dealId' => 'string!'],
+        'params' => ['dealId' => 'int!'],
     ],
     'crm.comments.createTaskComment' => [
         'method' => 'POST',
         'path'   => '/crm/v1/tasks/{taskId}/comments',
-        'params' => ['taskId' => 'string!'],
+        'params' => ['taskId' => 'int!'],
     ],
     'crm.comments.deleteCompanyComment' => [
         'method' => 'DELETE',
@@ -433,7 +433,7 @@ return [
     'crm.contacts.getContact' => [
         'method' => 'GET',
         'path'   => '/crm/v1/contacts/{contactId}',
-        'params' => ['contactId' => 'string!'],
+        'params' => ['contactId' => 'int!'],
     ],
     'crm.contacts.getContactByExternalId' => [
         'method' => 'GET',
@@ -458,7 +458,7 @@ return [
     'crm.contacts.listContactDeals' => [
         'method' => 'GET',
         'path'   => '/crm/v1/contacts/{contactId}/deals',
-        'params' => ['contactId' => 'string!'],
+        'params' => ['contactId' => 'int!'],
     ],
     'crm.contacts.listContactEduPayments' => [
         'method' => 'GET',
@@ -478,7 +478,7 @@ return [
     'crm.contacts.updateContact' => [
         'method' => 'PUT',
         'path'   => '/crm/v1/contacts/{contactId}',
-        'params' => ['contactId' => 'string!'],
+        'params' => ['contactId' => 'int!'],
     ],
     'crm.customTabs.addCustomTabAttributes' => [
         'method' => 'POST',
@@ -568,7 +568,7 @@ return [
     'crm.dealContacts.listDealContacts' => [
         'method' => 'GET',
         'path'   => '/crm/v1/deals/{dealId}/contacts',
-        'params' => ['dealId' => 'string!'],
+        'params' => ['dealId' => 'int!'],
     ],
     'crm.dealExpenses.createDealExpense' => [
         'method' => 'POST',
@@ -623,7 +623,7 @@ return [
     'crm.deals.changeDealPipeline' => [
         'method' => 'POST',
         'path'   => '/crm/v1/deals/{dealId}/change-pipeline',
-        'params' => ['dealId' => 'string!'],
+        'params' => ['dealId' => 'int!'],
     ],
     'crm.deals.createDeal' => [
         'method' => 'POST',
@@ -643,7 +643,7 @@ return [
     'crm.deals.getDeal' => [
         'method' => 'GET',
         'path'   => '/crm/v1/deals/{dealId}',
-        'params' => ['dealId' => 'string!'],
+        'params' => ['dealId' => 'int!'],
     ],
     'crm.deals.getDealHistory' => [
         'method' => 'GET',
@@ -663,7 +663,7 @@ return [
     'crm.deals.updateDeal' => [
         'method' => 'PUT',
         'path'   => '/crm/v1/deals/{dealId}',
-        'params' => ['dealId' => 'string!'],
+        'params' => ['dealId' => 'int!'],
     ],
     'crm.failReasons.createFailReason' => [
         'method' => 'POST',
@@ -773,7 +773,7 @@ return [
     'crm.pipelineSteps.createPipelineStep' => [
         'method' => 'POST',
         'path'   => '/crm/v1/pipelines/{pipelineId}/steps',
-        'params' => ['pipelineId' => 'string!'],
+        'params' => ['pipelineId' => 'int!'],
     ],
     'crm.pipelineSteps.deletePipelineStep' => [
         'method' => 'DELETE',
@@ -1023,7 +1023,7 @@ return [
     'crm.tasks.getTask' => [
         'method' => 'GET',
         'path'   => '/crm/v1/tasks/{taskId}',
-        'params' => ['taskId' => 'string!'],
+        'params' => ['taskId' => 'int!'],
     ],
     'crm.tasks.getTaskHistory' => [
         'method' => 'GET',
@@ -1048,7 +1048,7 @@ return [
     'crm.tasks.updateTask' => [
         'method' => 'PUT',
         'path'   => '/crm/v1/tasks/{taskId}',
-        'params' => ['taskId' => 'string!'],
+        'params' => ['taskId' => 'int!'],
     ],
     'crm.tasks.updateTaskAttributeValue' => [
         'method' => 'PUT',

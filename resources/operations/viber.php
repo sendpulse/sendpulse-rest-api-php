@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "viber" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 9 operations.
+ * Regenerate with the sdk-generator. 13 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
@@ -15,6 +15,16 @@ return [
         'path'   => '/viber',
         'params' => [],
     ],
+    'viber.campaigns.getViberAbTest' => [
+        'method' => 'GET',
+        'path'   => '/v2/viber-service/ab-tests/{id}',
+        'params' => ['id' => 'int!'],
+    ],
+    'viber.campaigns.getViberAbTestByCampaign' => [
+        'method' => 'GET',
+        'path'   => '/v2/viber-service/ab-tests/by-task/{taskId}',
+        'params' => ['taskId' => 'int!'],
+    ],
     'viber.campaigns.getViberCampaignStats' => [
         'method' => 'GET',
         'path'   => '/viber/task/{id}',
@@ -23,11 +33,16 @@ return [
     'viber.campaigns.getViberCampaigns' => [
         'method' => 'GET',
         'path'   => '/viber/task',
-        'params' => ['limit' => 'int', 'offset' => 'int'],
+        'params' => ['limit' => 'int', 'offset' => 'int', 'order_by' => 'string'],
     ],
     'viber.campaigns.getViberRecipients' => [
         'method' => 'GET',
         'path'   => '/viber/task/{id}/recipients',
+        'params' => ['id' => 'int!'],
+    ],
+    'viber.campaigns.setViberAbTestWinner' => [
+        'method' => 'POST',
+        'path'   => '/v2/viber-service/ab-tests/{id}/winner',
         'params' => ['id' => 'int!'],
     ],
     'viber.compliance.addViberBlacklist' => [
@@ -53,6 +68,11 @@ return [
     'viber.configuration.getViberSenders' => [
         'method' => 'GET',
         'path'   => '/viber/senders',
-        'params' => [],
+        'params' => ['limit' => 'int', 'offset' => 'int'],
+    ],
+    'viber.configuration.getViberTemplates' => [
+        'method' => 'GET',
+        'path'   => '/v2/viber-service/user-templates/list',
+        'params' => ['sender_id' => 'int'],
     ],
 ];

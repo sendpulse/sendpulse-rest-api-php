@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Operation map fragment for "instagram" — GENERATED, do not edit by hand.
- * Regenerate with the sdk-generator. 40 operations.
+ * Regenerate with the sdk-generator. 50 operations.
  *
  * @return array<string, array{method: string, path: string, params: array<string, string>}>
  */
@@ -25,6 +25,16 @@ return [
         'path'   => '/instagram/bots',
         'params' => [],
     ],
+    'instagram.campaigns.estimateCampaign' => [
+        'method' => 'POST',
+        'path'   => '/instagram/campaigns/estimate',
+        'params' => [],
+    ],
+    'instagram.campaigns.filterCampaigns' => [
+        'method' => 'POST',
+        'path'   => '/instagram/campaigns/filter',
+        'params' => [],
+    ],
     'instagram.campaigns.getCampaignRecipients' => [
         'method' => 'GET',
         'path'   => '/instagram/campaigns/recipients',
@@ -34,6 +44,11 @@ return [
         'method' => 'GET',
         'path'   => '/instagram/campaigns/report',
         'params' => ['id' => 'string!'],
+    ],
+    'instagram.campaigns.getCampaigns' => [
+        'method' => 'GET',
+        'path'   => '/instagram/campaigns',
+        'params' => [],
     ],
     'instagram.campaigns.sendCampaign' => [
         'method' => 'POST',
@@ -155,6 +170,11 @@ return [
         'path'   => '/instagram/contacts/send',
         'params' => [],
     ],
+    'instagram.contacts.sendTyping' => [
+        'method' => 'POST',
+        'path'   => '/instagram/contacts/sendTyping',
+        'params' => [],
+    ],
     'instagram.contacts.setContactPauseAutomation' => [
         'method' => 'POST',
         'path'   => '/instagram/contacts/setPauseAutomation',
@@ -180,6 +200,26 @@ return [
         'path'   => '/instagram/contacts/updateNote',
         'params' => [],
     ],
+    'instagram.flows.createFlow' => [
+        'method' => 'POST',
+        'path'   => '/instagram/flows/create',
+        'params' => [],
+    ],
+    'instagram.flows.getFlow' => [
+        'method' => 'GET',
+        'path'   => '/instagram/flows/get',
+        'params' => ['bot_id' => 'string!', 'flow_id' => 'string!'],
+    ],
+    'instagram.flows.getFlowBlockSchema' => [
+        'method' => 'GET',
+        'path'   => '/instagram/flows/blockSchema',
+        'params' => ['type' => 'string!', 'kinds' => 'string', 'action' => 'string', 'v' => 'int'],
+    ],
+    'instagram.flows.getFlowSchema' => [
+        'method' => 'GET',
+        'path'   => '/instagram/flows/schema',
+        'params' => ['v' => 'int'],
+    ],
     'instagram.flows.getFlows' => [
         'method' => 'GET',
         'path'   => '/instagram/flows',
@@ -195,6 +235,11 @@ return [
         'path'   => '/instagram/flows/runByTrigger',
         'params' => [],
     ],
+    'instagram.flows.updateFlow' => [
+        'method' => 'POST',
+        'path'   => '/instagram/flows/update',
+        'params' => [],
+    ],
     'instagram.tags.getTags' => [
         'method' => 'GET',
         'path'   => '/instagram/tags',
@@ -204,6 +249,11 @@ return [
         'method' => 'GET',
         'path'   => '/instagram/triggers',
         'params' => ['bot_id' => 'string!'],
+    ],
+    'instagram.variables.createVariable' => [
+        'method' => 'POST',
+        'path'   => '/instagram/variables/create',
+        'params' => [],
     ],
     'instagram.variables.getVariables' => [
         'method' => 'GET',

@@ -44,7 +44,7 @@ All implement Sendpulse\RestApi\Exception\SendPulseExceptionInterface:
   ApiException (other 4xx/5xx), NetworkException (transport), ProtocolException (bad JSON).
 - AuthException / ForbiddenException / RateLimitException / ApiException expose ->httpStatus and ->rawBody.
 
-## Endpoints (803)
+## Endpoints (876)
 
 ### a360
 a360.autoresponders.autorespondersConversions — GET /a360/autoresponders/{id}/conversions  —  id:int!
@@ -122,17 +122,17 @@ crm.attachments.updateAttachment — PUT /crm/v1/attachments/{attachmentId}  —
 crm.attachments.uploadFiles — POST /crm/v1/files/upload
 crm.boards.createBoard — POST /crm/v1/boards
 crm.boards.createBoardAttribute — POST /crm/v1/boards/{boardId}/attributes  —  boardId:string!
-crm.boards.createBoardStep — POST /crm/v1/boards/{boardId}/steps  —  boardId:string!
-crm.boards.getBoard — GET /crm/v1/boards/{boardId}  —  boardId:string!
+crm.boards.createBoardStep — POST /crm/v1/boards/{boardId}/steps  —  boardId:int!
+crm.boards.getBoard — GET /crm/v1/boards/{boardId}  —  boardId:int!
 crm.boards.listBoardAttributes — GET /crm/v1/boards/{boardId}/attributes  —  boardId:string!
 crm.boards.listBoards — GET /crm/v1/boards
-crm.boards.updateBoard — PUT /crm/v1/boards/{boardId}  —  boardId:string!
+crm.boards.updateBoard — PUT /crm/v1/boards/{boardId}  —  boardId:int!
 crm.boards.updateBoardAttribute — PUT /crm/v1/boards/{boardId}/attributes/{attributeId}  —  boardId:string! attributeId:string!
 crm.boards.updateBoardStep — PUT /crm/v1/boards/{boardId}/steps/{stepId}  —  boardId:string! stepId:string!
 crm.comments.createCompanyComment — POST /crm/v1/companies/{companyId}/comments  —  companyId:string!
-crm.comments.createContactComment — POST /crm/v1/contacts/{contactId}/comments  —  contactId:string!
-crm.comments.createDealComment — POST /crm/v1/deals/{dealId}/comments  —  dealId:string!
-crm.comments.createTaskComment — POST /crm/v1/tasks/{taskId}/comments  —  taskId:string!
+crm.comments.createContactComment — POST /crm/v1/contacts/{contactId}/comments  —  contactId:int!
+crm.comments.createDealComment — POST /crm/v1/deals/{dealId}/comments  —  dealId:int!
+crm.comments.createTaskComment — POST /crm/v1/tasks/{taskId}/comments  —  taskId:int!
 crm.comments.deleteCompanyComment — DELETE /crm/v1/companies/{companyId}/comments/{commentId}  —  companyId:string! commentId:string!
 crm.comments.deleteContactComment — DELETE /crm/v1/contacts/{contactId}/comments/{commentId}  —  contactId:string! commentId:string!
 crm.comments.deleteDealComment — DELETE /crm/v1/deals/{dealId}/comments/{commentId}  —  dealId:string! commentId:string!
@@ -199,16 +199,16 @@ crm.contacts.attachContactToCompany — POST /crm/v1/contacts/{contactId}/relati
 crm.contacts.createContact — POST /crm/v1/contacts/create
 crm.contacts.deleteContact — DELETE /crm/v1/contacts/{contactId}  —  contactId:string!
 crm.contacts.detachContactFromCompany — DELETE /crm/v1/contacts/{contactId}/relation/{companyId}  —  contactId:string! companyId:string!
-crm.contacts.getContact — GET /crm/v1/contacts/{contactId}  —  contactId:string!
+crm.contacts.getContact — GET /crm/v1/contacts/{contactId}  —  contactId:int!
 crm.contacts.getContactByExternalId — GET /crm/v1/contacts/external/{externalContactId}  —  externalContactId:string!
 crm.contacts.getContactByMessengerContactId — GET /crm/v1/contacts/messenger-external/{messengerContactId}  —  messengerContactId:string!
 crm.contacts.getContactEduStatistics — GET /crm/v1/contacts/{contactId}/edu-statistic  —  contactId:string!
 crm.contacts.getContactHistory — GET /crm/v1/contacts/{contactId}/history  —  fromDate:string! toDate:string! contactId:string!
-crm.contacts.listContactDeals — GET /crm/v1/contacts/{contactId}/deals  —  contactId:string!
+crm.contacts.listContactDeals — GET /crm/v1/contacts/{contactId}/deals  —  contactId:int!
 crm.contacts.listContactEduPayments — GET /crm/v1/contacts/{contactId}/edu-payments  —  contactId:string!
 crm.contacts.searchContacts — POST /crm/v1/contacts/get-list
 crm.contacts.searchContactsByEmail — POST /crm/v1/contacts/get-list-by-email
-crm.contacts.updateContact — PUT /crm/v1/contacts/{contactId}  —  contactId:string!
+crm.contacts.updateContact — PUT /crm/v1/contacts/{contactId}  —  contactId:int!
 crm.customTabs.addCustomTabAttributes — POST /crm/v1/custom-tab/{customTabId}/relation  —  customTabId:string!
 crm.customTabs.createCustomTab — POST /crm/v1/custom-tab
 crm.customTabs.deleteCustomTab — DELETE /crm/v1/custom-tab/{customTabId}  —  customTabId:string!
@@ -226,7 +226,7 @@ crm.dealAttributes.updateDealAttribute — PUT /crm/v1/pipelines/{pipelineId}/at
 crm.dealAttributes.updateDealAttributeValue — PUT /crm/v1/deals/{dealId}/attributes/{attributeId}  —  dealId:string! attributeId:string!
 crm.dealContacts.attachContactToDeal — POST /crm/v1/deals/{dealId}/contacts/{contactId}  —  dealId:string! contactId:string!
 crm.dealContacts.detachContactFromDeal — DELETE /crm/v1/deals/{dealId}/contacts/{contactId}  —  dealId:string! contactId:string!
-crm.dealContacts.listDealContacts — GET /crm/v1/deals/{dealId}/contacts  —  dealId:string!
+crm.dealContacts.listDealContacts — GET /crm/v1/deals/{dealId}/contacts  —  dealId:int!
 crm.dealExpenses.createDealExpense — POST /crm/v1/deal-expenses
 crm.dealExpenses.deleteDealExpense — DELETE /crm/v1/deal-expenses/{id}  —  id:string!
 crm.dealExpenses.getDealExpense — GET /crm/v1/deal-expenses/{id}  —  id:string!
@@ -237,15 +237,15 @@ crm.dealProducts.listContactDealProducts — GET /crm/v1/products/contacts/{cont
 crm.dealProducts.listDealProducts — GET /crm/v1/products/deals/{id}  —  id:int!
 crm.dealProducts.removeProductFromDeal — DELETE /crm/v1/products/categories/{categoryId}/{productId}/deals/{headId}  —  headId:int! categoryId:string! productId:string!
 crm.dealProducts.updateDealProduct — PUT /crm/v1/products/deals/{id}  —  id:int!
-crm.deals.changeDealPipeline — POST /crm/v1/deals/{dealId}/change-pipeline  —  dealId:string!
+crm.deals.changeDealPipeline — POST /crm/v1/deals/{dealId}/change-pipeline  —  dealId:int!
 crm.deals.createDeal — POST /crm/v1/deals
 crm.deals.deleteDeal — DELETE /crm/v1/deals/{dealId}  —  dealId:string!
 crm.deals.deleteDealExpiration — DELETE /crm/v1/deals/{dealId}/expiration  —  dealId:string!
-crm.deals.getDeal — GET /crm/v1/deals/{dealId}  —  dealId:string!
+crm.deals.getDeal — GET /crm/v1/deals/{dealId}  —  dealId:int!
 crm.deals.getDealHistory — GET /crm/v1/deals/{dealId}/history  —  fromDate:string! toDate:string! dealId:string!
 crm.deals.searchDeals — POST /crm/v1/deals/get-list
 crm.deals.setDealExpiration — PUT /crm/v1/deals/{dealId}/expiration  —  dealId:string!
-crm.deals.updateDeal — PUT /crm/v1/deals/{dealId}  —  dealId:string!
+crm.deals.updateDeal — PUT /crm/v1/deals/{dealId}  —  dealId:int!
 crm.failReasons.createFailReason — POST /crm/v1/pipelines/{pipelineId}/fail-reasons  —  pipelineId:string!
 crm.failReasons.deleteFailReason — DELETE /crm/v1/pipelines/{pipelineId}/fail-reasons/{reasonId}  —  pipelineId:string! reasonId:string!
 crm.failReasons.listDealFailReasonEntries — GET /crm/v1/pipelines/{pipelineId}/deals/{dealId}/fail-reasons  —  limit:int! offset:int! fromDate:string! toDate:string! pipelineId:string! dealId:string!
@@ -267,7 +267,7 @@ crm.payments.listContactPayments — GET /crm/v1/payments/contacts/{contactId}  
 crm.payments.listDealPayments — GET /crm/v1/payments/deals/{dealId}  —  dealId:string!
 crm.payments.listPaymentMethods — GET /crm/v1/payments/user-payment-methods
 crm.payments.listPayments — GET /crm/v1/payments/all
-crm.pipelineSteps.createPipelineStep — POST /crm/v1/pipelines/{pipelineId}/steps  —  pipelineId:string!
+crm.pipelineSteps.createPipelineStep — POST /crm/v1/pipelines/{pipelineId}/steps  —  pipelineId:int!
 crm.pipelineSteps.deletePipelineStep — DELETE /crm/v1/pipelines/{pipelineId}/steps/{stepId}  —  pipelineId:string! stepId:string!
 crm.pipelineSteps.listPipelineSteps — GET /crm/v1/pipelines/{pipelineId}/steps  —  pipelineId:string!
 crm.pipelineSteps.updatePipelineStep — PUT /crm/v1/pipelines/{pipelineId}/steps/{stepId}  —  pipelineId:string! stepId:string!
@@ -317,12 +317,12 @@ crm.tasks.deleteTaskAttributeValue — DELETE /crm/v1/{boardId}/attributes/{attr
 crm.tasks.detachContactFromTask — DELETE /crm/v1/task-contacts/{taskId}/contact/{contactId}  —  taskId:string! contactId:string!
 crm.tasks.detachDealFromTask — DELETE /crm/v1/task-deals/{taskId}/deal/{dealId}  —  taskId:string! dealId:string!
 crm.tasks.detachTaskFromTask — DELETE /crm/v1/task-to-task/{taskHeadId}/task/{taskId}  —  taskHeadId:int! taskId:string!
-crm.tasks.getTask — GET /crm/v1/tasks/{taskId}  —  taskId:string!
+crm.tasks.getTask — GET /crm/v1/tasks/{taskId}  —  taskId:int!
 crm.tasks.getTaskHistory — GET /crm/v1/tasks/{taskId}/history  —  fromDate:string! toDate:string! taskId:string!
 crm.tasks.searchTasks — POST /crm/v1/tasks/list
 crm.tasks.setTaskAttributeValue — POST /crm/v1/tasks/{taskId}/attributes  —  taskId:string!
 crm.tasks.setTaskParent — POST /crm/v1/tasks/{taskId}/parent  —  taskId:string!
-crm.tasks.updateTask — PUT /crm/v1/tasks/{taskId}  —  taskId:string!
+crm.tasks.updateTask — PUT /crm/v1/tasks/{taskId}  —  taskId:int!
 crm.tasks.updateTaskAttributeValue — PUT /crm/v1/{boardId}/attributes/{attributeId}/values/{valueId}  —  boardId:string! attributeId:string! valueId:string!
 crm.telephony.attachCallToDeal — POST /crm/v1/deals/{dealId}/attach-call  —  dealId:string!
 crm.telephony.listCalls — POST /crm/v1/telephony/calls/get-list
@@ -406,6 +406,7 @@ edu.tests.saveTestQuestions — POST /edu/public/v1/{schoolId}/{courseId}/tests/
 edu.tests.updateTest — PUT /edu/public/v1/{schoolId}/{courseId}/tests/{testId}  —  schoolId:int! courseId:int! testId:int!
 
 ### email
+email.account.getUserInfo — GET /user/info
 email.balance.getBalance — GET /balance
 email.balance.getBalanceByCurrency — GET /balance/{currency}  —  currency:string!
 email.balance.getDetailedBalance — GET /user/balance/detail
@@ -466,8 +467,11 @@ email.templates.updateTemplate — POST /template/edit/{id}  —  id:int!
 facebook.account.getAccount — GET /messenger/account
 facebook.bots.getBotStatistics — GET /messenger/bots/statistics  —  bot_id:string!
 facebook.bots.getBots — GET /messenger/bots
+facebook.campaigns.estimateCampaign — POST /messenger/campaigns/estimate
+facebook.campaigns.filterCampaigns — POST /messenger/campaigns/filter
 facebook.campaigns.getCampaignRecipients — GET /messenger/campaigns/recipients  —  id:string!
 facebook.campaigns.getCampaignReport — GET /messenger/campaigns/report  —  id:string!
+facebook.campaigns.getCampaigns — GET /messenger/campaigns
 facebook.campaigns.sendCampaign — POST /messenger/campaigns/send
 facebook.chats.getChatMessages — GET /messenger/chats/messages  —  contact_id:string!
 facebook.chats.getChats — GET /messenger/chats  —  bot_id:string
@@ -499,14 +503,20 @@ facebook.contacts.setContactTags — POST /messenger/contacts/setTag
 facebook.contacts.setContactVariable — POST /messenger/contacts/setVariable
 facebook.contacts.unassignContactOperator — POST /messenger/contacts/operators/unAssign
 facebook.contacts.updateContactNote — POST /messenger/contacts/updateNote
+facebook.flows.createFlow — POST /messenger/flows/create
+facebook.flows.getFlow — GET /messenger/flows/get  —  bot_id:string! flow_id:string!
+facebook.flows.getFlowBlockSchema — GET /messenger/flows/blockSchema  —  type:string! kinds:string action:string v:int
+facebook.flows.getFlowSchema — GET /messenger/flows/schema  —  v:int
 facebook.flows.getFlows — GET /messenger/flows  —  bot_id:string!
 facebook.flows.runFlow — POST /messenger/flows/run
 facebook.flows.runFlowByTrigger — POST /messenger/flows/runByTrigger
+facebook.flows.updateFlow — POST /messenger/flows/update
 facebook.tags.getTags — GET /messenger/tags  —  bot_id:string!
 facebook.templates.createTemplate — POST /messenger/templates
 facebook.templates.deleteTemplate — DELETE /messenger/templates/{id}  —  id:string! bot_id:string!
 facebook.templates.getTemplates — GET /messenger/templates  —  bot_id:string! name:string locale:string status:string
 facebook.triggers.getTriggers — GET /messenger/triggers  —  bot_id:string!
+facebook.variables.createVariable — POST /messenger/variables/create
 facebook.variables.getVariables — GET /messenger/variables  —  bot_id:string!
 
 ### file-manager
@@ -524,8 +534,11 @@ file-manager.file.uploadFile — POST /fm/public/v1/file
 instagram.account.getAccount — GET /instagram/account
 instagram.bots.getBotStatistics — GET /instagram/bots/statistics  —  bot_id:string!
 instagram.bots.getBots — GET /instagram/bots
+instagram.campaigns.estimateCampaign — POST /instagram/campaigns/estimate
+instagram.campaigns.filterCampaigns — POST /instagram/campaigns/filter
 instagram.campaigns.getCampaignRecipients — GET /instagram/campaigns/recipients  —  id:string!
 instagram.campaigns.getCampaignReport — GET /instagram/campaigns/report  —  id:string!
+instagram.campaigns.getCampaigns — GET /instagram/campaigns
 instagram.campaigns.sendCampaign — POST /instagram/campaigns/send
 instagram.chats.getChatMessages — GET /instagram/chats/messages  —  contact_id:string!
 instagram.chats.getChats — GET /instagram/chats  —  bot_id:string
@@ -550,16 +563,23 @@ instagram.contacts.markContactMessagesUnread — PUT /instagram/contacts/mark-un
 instagram.contacts.openContactChat — POST /instagram/contacts/openChat
 instagram.contacts.reactToMessage — POST /instagram/contacts/react
 instagram.contacts.sendMessages — POST /instagram/contacts/send
+instagram.contacts.sendTyping — POST /instagram/contacts/sendTyping
 instagram.contacts.setContactPauseAutomation — POST /instagram/contacts/setPauseAutomation
 instagram.contacts.setContactTags — POST /instagram/contacts/setTag
 instagram.contacts.setContactVariable — POST /instagram/contacts/setVariable
 instagram.contacts.unassignContactOperator — POST /instagram/contacts/operators/unAssign
 instagram.contacts.updateContactNote — POST /instagram/contacts/updateNote
+instagram.flows.createFlow — POST /instagram/flows/create
+instagram.flows.getFlow — GET /instagram/flows/get  —  bot_id:string! flow_id:string!
+instagram.flows.getFlowBlockSchema — GET /instagram/flows/blockSchema  —  type:string! kinds:string action:string v:int
+instagram.flows.getFlowSchema — GET /instagram/flows/schema  —  v:int
 instagram.flows.getFlows — GET /instagram/flows  —  bot_id:string!
 instagram.flows.runFlow — POST /instagram/flows/run
 instagram.flows.runFlowByTrigger — POST /instagram/flows/runByTrigger
+instagram.flows.updateFlow — POST /instagram/flows/update
 instagram.tags.getTags — GET /instagram/tags  —  bot_id:string!
 instagram.triggers.getTriggers — GET /instagram/triggers  —  bot_id:string!
+instagram.variables.createVariable — POST /instagram/variables/create
 instagram.variables.getVariables — GET /instagram/variables  —  bot_id:string!
 
 ### live-chat
@@ -594,11 +614,17 @@ live-chat.contacts.setContactTags — POST /live-chat/contacts/setTag
 live-chat.contacts.setContactVariable — POST /live-chat/contacts/setVariable
 live-chat.contacts.unassignContactOperator — POST /live-chat/contacts/operators/unAssign
 live-chat.contacts.updateContactNote — POST /live-chat/contacts/updateNote
+live-chat.flows.createFlow — POST /live-chat/flows/create
+live-chat.flows.getFlow — GET /live-chat/flows/get  —  bot_id:string! flow_id:string!
+live-chat.flows.getFlowBlockSchema — GET /live-chat/flows/blockSchema  —  type:string! kinds:string action:string v:int
+live-chat.flows.getFlowSchema — GET /live-chat/flows/schema  —  v:int
 live-chat.flows.getFlows — GET /live-chat/flows  —  bot_id:string!
 live-chat.flows.runFlow — POST /live-chat/flows/run
 live-chat.flows.runFlowByTrigger — POST /live-chat/flows/runByTrigger
+live-chat.flows.updateFlow — POST /live-chat/flows/update
 live-chat.tags.getTags — GET /live-chat/tags  —  bot_id:string!
 live-chat.triggers.getTriggers — GET /live-chat/triggers  —  bot_id:string!
+live-chat.variables.createVariable — POST /live-chat/variables/create
 live-chat.variables.getVariables — GET /live-chat/variables  —  bot_id:string!
 
 ### popups
@@ -619,15 +645,19 @@ popups.subscribers.listSubscribersByProject — GET /v2/pop-ups/subscribers/by-p
 popups.tariff.getTariffLimits — GET /v2/pop-ups/tariff/limits
 
 ### sms
-sms.campaigns.calculateSmsCost — GET /sms/campaigns/cost  —  addressBookId:int phones:array body:string! sender:string! route:mixed
+sms.campaigns.calculateSmsCost — GET /sms/campaigns/cost  —  addressBookId:int phones:array body:string! sender:string! route:mixed unsubscribe_link:bool unsubscribe_lang:string
 sms.campaigns.cancelSmsCampaign — PUT /sms/campaigns/cancel/{id}  —  id:int!
+sms.campaigns.checkSmsBalanceForCampaign — GET /sms/campaigns/check_available_by_price  —  sender:string! body:string! addressBookId:int phones:array
 sms.campaigns.createSmsCampaign — POST /sms/campaigns
 sms.campaigns.deleteSmsCampaign — DELETE /sms/campaigns
-sms.campaigns.getSmsCampaignInfo — GET /sms/campaigns/info/{id}  —  id:int!
+sms.campaigns.getSmsCampaignInfo — GET /sms/campaigns/info/{id}  —  id:int! cur:string
 sms.campaigns.getSmsCampaigns — GET /sms/campaigns/list  —  dateFrom:string dateTo:string
+sms.campaigns.getSmsCampaignsByPhone — GET /sms/campaigns/list_by_phone  —  phone:string! limit:int offset:int
 sms.campaigns.sendSmsToNumbers — POST /sms/send
+sms.campaigns.sendSmsTransactional — POST /sms/transactional
 sms.compliance.addSmsBlacklist — POST /sms/black_list
 sms.compliance.getSmsBlacklist — GET /sms/black_list
+sms.compliance.getSmsBlacklistByNumbers — GET /sms/black_list/by_numbers  —  phones:array!
 sms.compliance.removeSmsBlacklist — DELETE /sms/black_list
 sms.configuration.getSmsSenders — GET /sms/senders
 sms.contacts.addSmsNumbers — POST /sms/numbers
@@ -661,10 +691,13 @@ smtp.unsubscribe.unsubscribeSmtpRecipients — POST /smtp/unsubscribe
 telegram.account.getAccount — GET /telegram/account
 telegram.bots.getBotStatistics — GET /telegram/bots/statistics  —  bot_id:string!
 telegram.bots.getBots — GET /telegram/bots
+telegram.campaigns.estimateCampaign — POST /telegram/campaigns/estimate
+telegram.campaigns.filterCampaigns — POST /telegram/campaigns/filter
 telegram.campaigns.getCampaignRecipients — GET /telegram/campaigns/recipients  —  id:string!
 telegram.campaigns.getCampaignReport — GET /telegram/campaigns/report  —  id:string!
+telegram.campaigns.getCampaigns — GET /telegram/campaigns
 telegram.campaigns.sendCampaign — POST /telegram/campaigns/send
-telegram.chats.getChatMessages — GET /telegram/chats/messages  —  contact_id:string!
+telegram.chats.getChatMessages — GET /telegram/chats/messages  —  contact_id:string! size:int skip:int
 telegram.chats.getChats — GET /telegram/chats  —  bot_id:string
 telegram.contacts.assignContactOperator — POST /telegram/contacts/operators/assign
 telegram.contacts.assignContactOperatorGroup — POST /telegram/contacts/operators/assignGroup
@@ -683,7 +716,7 @@ telegram.contacts.getContactByTelegramId — GET /telegram/contacts/getByTelegra
 telegram.contacts.getContactNotes — GET /telegram/contacts/notes  —  bot_id:string! contact_id:string!
 telegram.contacts.getContactPauseAutomation — GET /telegram/contacts/getPauseAutomation  —  contact_id:string!
 telegram.contacts.getContactsByTag — GET /telegram/contacts/getByTag  —  tag:string! bot_id:string!
-telegram.contacts.getContactsByVariable — GET /telegram/contacts/getByVariable  —  variable_id:string variable_name:string bot_id:string variable_value:string!
+telegram.contacts.getContactsByVariable — GET /telegram/contacts/getByVariable  —  variable_id:string variable_name:string bot_id:string variable_value:string! size:int skip:int
 telegram.contacts.markContactMessagesRead — PUT /telegram/contacts/mark-read  —  contact_id:string!
 telegram.contacts.markContactMessagesUnread — PUT /telegram/contacts/mark-unread  —  contact_id:string!
 telegram.contacts.openContactChat — POST /telegram/contacts/openChat
@@ -695,19 +728,28 @@ telegram.contacts.setContactTags — POST /telegram/contacts/setTag
 telegram.contacts.setContactVariable — POST /telegram/contacts/setVariable
 telegram.contacts.unassignContactOperator — POST /telegram/contacts/operators/unAssign
 telegram.contacts.updateContactNote — POST /telegram/contacts/updateNote
-telegram.flows.getFlows — GET /telegram/flows  —  bot_id:string!
+telegram.flows.createFlow — POST /telegram/flows/create
+telegram.flows.getFlow — GET /telegram/flows/get  —  bot_id:string! flow_id:string!
+telegram.flows.getFlowBlockSchema — GET /telegram/flows/blockSchema  —  type:string! kinds:string buttons:string action:string v:int
+telegram.flows.getFlowSchema — GET /telegram/flows/schema  —  v:int
+telegram.flows.getFlows — GET /telegram/flows  —  bot_id:string! size:int skip:int
 telegram.flows.runFlow — POST /telegram/flows/run
 telegram.flows.runFlowByTrigger — POST /telegram/flows/runByTrigger
-telegram.tags.getTags — GET /telegram/tags  —  bot_id:string!
+telegram.flows.updateFlow — POST /telegram/flows/update
+telegram.tags.getTags — GET /telegram/tags  —  bot_id:string! size:int skip:int
 telegram.triggers.getTriggers — GET /telegram/triggers  —  bot_id:string!
+telegram.variables.createVariable — POST /telegram/variables/create
 telegram.variables.getVariables — GET /telegram/variables  —  bot_id:string!
 
 ### tiktok
 tiktok.account.getAccount — GET /tiktok/account
 tiktok.bots.getBotStatistics — GET /tiktok/bots/statistics  —  bot_id:string!
 tiktok.bots.getBots — GET /tiktok/bots
+tiktok.campaigns.estimateCampaign — POST /tiktok/campaigns/estimate
+tiktok.campaigns.filterCampaigns — POST /tiktok/campaigns/filter
 tiktok.campaigns.getCampaignRecipients — GET /tiktok/campaigns/recipients  —  id:string!
 tiktok.campaigns.getCampaignReport — GET /tiktok/campaigns/report  —  id:string!
+tiktok.campaigns.getCampaigns — GET /tiktok/campaigns
 tiktok.campaigns.sendCampaign — POST /tiktok/campaigns/send
 tiktok.chats.getChatMessages — GET /tiktok/chats/messages  —  contact_id:string!
 tiktok.chats.getChats — GET /tiktok/chats  —  bot_id:string
@@ -736,11 +778,17 @@ tiktok.contacts.setContactTags — POST /tiktok/contacts/setTag
 tiktok.contacts.setContactVariable — POST /tiktok/contacts/setVariable
 tiktok.contacts.unassignContactOperator — POST /tiktok/contacts/operators/unAssign
 tiktok.contacts.updateContactNote — POST /tiktok/contacts/updateNote
+tiktok.flows.createFlow — POST /tiktok/flows/create
+tiktok.flows.getFlow — GET /tiktok/flows/get  —  bot_id:string! flow_id:string!
+tiktok.flows.getFlowBlockSchema — GET /tiktok/flows/blockSchema  —  type:string! kinds:string action:string v:int
+tiktok.flows.getFlowSchema — GET /tiktok/flows/schema  —  v:int
 tiktok.flows.getFlows — GET /tiktok/flows  —  bot_id:string!
 tiktok.flows.runFlow — POST /tiktok/flows/run
 tiktok.flows.runFlowByTrigger — POST /tiktok/flows/runByTrigger
+tiktok.flows.updateFlow — POST /tiktok/flows/update
 tiktok.tags.getTags — GET /tiktok/tags  —  bot_id:string!
 tiktok.triggers.getTriggers — GET /tiktok/triggers  —  bot_id:string!
+tiktok.variables.createVariable — POST /tiktok/variables/create
 tiktok.variables.getVariables — GET /tiktok/variables  —  bot_id:string!
 
 ### verifier
@@ -756,21 +804,28 @@ verifier.singleEmailVerification.verifySingleEmail — POST /verifier-service/se
 
 ### viber
 viber.campaigns.createViberCampaign — POST /viber
+viber.campaigns.getViberAbTest — GET /v2/viber-service/ab-tests/{id}  —  id:int!
+viber.campaigns.getViberAbTestByCampaign — GET /v2/viber-service/ab-tests/by-task/{taskId}  —  taskId:int!
 viber.campaigns.getViberCampaignStats — GET /viber/task/{id}  —  id:int!
-viber.campaigns.getViberCampaigns — GET /viber/task  —  limit:int offset:int
+viber.campaigns.getViberCampaigns — GET /viber/task  —  limit:int offset:int order_by:string
 viber.campaigns.getViberRecipients — GET /viber/task/{id}/recipients  —  id:int!
+viber.campaigns.setViberAbTestWinner — POST /v2/viber-service/ab-tests/{id}/winner  —  id:int!
 viber.compliance.addViberBlacklist — POST /v2/viber-service/phone-exception
 viber.compliance.getViberBlacklist — GET /v2/viber-service/phone-exception  —  limit:int offset:int
 viber.compliance.removeViberBlacklist — DELETE /v2/viber-service/phone-exception
 viber.configuration.getViberSenderProfile — GET /viber/senders/{id}  —  id:int!
-viber.configuration.getViberSenders — GET /viber/senders
+viber.configuration.getViberSenders — GET /viber/senders  —  limit:int offset:int
+viber.configuration.getViberTemplates — GET /v2/viber-service/user-templates/list  —  sender_id:int
 
 ### viber-chatbot
 viber-chatbot.account.getAccount — GET /viber/chatbots/account
 viber-chatbot.bots.getBotStatistics — GET /viber/chatbots/bots/statistics  —  bot_id:string!
 viber-chatbot.bots.getBots — GET /viber/chatbots/bots
+viber-chatbot.campaigns.estimateCampaign — POST /viber/chatbots/campaigns/estimate
+viber-chatbot.campaigns.filterCampaigns — POST /viber/chatbots/campaigns/filter
 viber-chatbot.campaigns.getCampaignRecipients — GET /viber/chatbots/campaigns/recipients  —  id:string!
 viber-chatbot.campaigns.getCampaignReport — GET /viber/chatbots/campaigns/report  —  id:string!
+viber-chatbot.campaigns.getCampaigns — GET /viber/chatbots/campaigns
 viber-chatbot.campaigns.sendCampaign — POST /viber/chatbots/campaigns/send
 viber-chatbot.chats.getChatMessages — GET /viber/chatbots/chats/messages  —  contact_id:string!
 viber-chatbot.chats.getChats — GET /viber/chatbots/chats  —  bot_id:string
@@ -799,11 +854,17 @@ viber-chatbot.contacts.setContactTags — POST /viber/chatbots/contacts/setTag
 viber-chatbot.contacts.setContactVariable — POST /viber/chatbots/contacts/setVariable
 viber-chatbot.contacts.unassignContactOperator — POST /viber/chatbots/contacts/operators/unAssign
 viber-chatbot.contacts.updateContactNote — POST /viber/chatbots/contacts/updateNote
+viber-chatbot.flows.createFlow — POST /viber/chatbots/flows/create
+viber-chatbot.flows.getFlow — GET /viber/chatbots/flows/get  —  bot_id:string! flow_id:string!
+viber-chatbot.flows.getFlowBlockSchema — GET /viber/chatbots/flows/blockSchema  —  type:string! kinds:string action:string v:int
+viber-chatbot.flows.getFlowSchema — GET /viber/chatbots/flows/schema  —  v:int
 viber-chatbot.flows.getFlows — GET /viber/chatbots/flows  —  bot_id:string!
 viber-chatbot.flows.runFlow — POST /viber/chatbots/flows/run
 viber-chatbot.flows.runFlowByTrigger — POST /viber/chatbots/flows/runByTrigger
+viber-chatbot.flows.updateFlow — POST /viber/chatbots/flows/update
 viber-chatbot.tags.getTags — GET /viber/chatbots/tags  —  bot_id:string!
 viber-chatbot.triggers.getTriggers — GET /viber/chatbots/triggers  —  bot_id:string!
+viber-chatbot.variables.createVariable — POST /viber/chatbots/variables/create
 viber-chatbot.variables.getVariables — GET /viber/chatbots/variables  —  bot_id:string!
 
 ### web-push
@@ -827,7 +888,7 @@ webhook.webhooks.addWebhookEvent — POST /webhooks/{webhook}/events/{action}  �
 webhook.webhooks.createWebhook — POST /webhooks
 webhook.webhooks.deleteWebhook — DELETE /webhooks/{webhook}  —  webhook:string!
 webhook.webhooks.getWebhookById — GET /webhooks/{webhook}  —  webhook:string!
-webhook.webhooks.getWebhookLogs — GET /webhooks/{webhook}/logs  —  limit:int cursor:mixed webhook:string!
+webhook.webhooks.getWebhookLogs — GET /webhooks/{webhook}/logs  —  limit:int cursor:string webhook:string!
 webhook.webhooks.getWebhooks — GET /webhooks  —  status:int search:string order:string order_by:string
 webhook.webhooks.regenerateWebhookSecret — POST /webhooks/{webhook}/secret  —  webhook:string!
 webhook.webhooks.removeWebhookEvent — DELETE /webhooks/{webhook}/events/{action}  —  webhook:string! action:string!
@@ -838,10 +899,14 @@ webhook.webhooks.updateWebhookStatus — POST /webhooks/{webhook}/status  —  w
 
 ### whatsapp
 whatsapp.account.getAccount — GET /whatsapp/account
+whatsapp.bots.getBotRoutingRoles — GET /whatsapp/bots/routingRoles  —  bot_id:string!
 whatsapp.bots.getBotStatistics — GET /whatsapp/bots/statistics  —  bot_id:string!
 whatsapp.bots.getBots — GET /whatsapp/bots
+whatsapp.campaigns.estimateCampaign — POST /whatsapp/campaigns/estimate
+whatsapp.campaigns.filterCampaigns — POST /whatsapp/campaigns/filter
 whatsapp.campaigns.getCampaignRecipients — GET /whatsapp/campaigns/recipients  —  id:string!
 whatsapp.campaigns.getCampaignReport — GET /whatsapp/campaigns/report  —  id:string!
+whatsapp.campaigns.getCampaigns — GET /whatsapp/campaigns
 whatsapp.campaigns.sendCampaign — POST /whatsapp/campaigns/send
 whatsapp.campaigns.sendTemplateCampaign — POST /whatsapp/campaigns/sendTemplate
 whatsapp.chats.getChatMessages — GET /whatsapp/chats/messages  —  contact_id:string!
@@ -867,7 +932,9 @@ whatsapp.contacts.getContactsByVariable — GET /whatsapp/contacts/getByVariable
 whatsapp.contacts.markContactMessagesRead — PUT /whatsapp/contacts/mark-read  —  contact_id:string!
 whatsapp.contacts.markContactMessagesUnread — PUT /whatsapp/contacts/mark-unread  —  contact_id:string!
 whatsapp.contacts.openContactChat — POST /whatsapp/contacts/openChat
+whatsapp.contacts.passContactThread — POST /whatsapp/contacts/passThread
 whatsapp.contacts.reactToMessage — POST /whatsapp/contacts/react
+whatsapp.contacts.releaseContactThread — POST /whatsapp/contacts/releaseThread
 whatsapp.contacts.sendMessage — POST /whatsapp/contacts/send
 whatsapp.contacts.sendMessageByPhone — POST /whatsapp/contacts/sendByPhone
 whatsapp.contacts.sendTemplateMessage — POST /whatsapp/contacts/sendTemplate
@@ -879,12 +946,18 @@ whatsapp.contacts.setContactTags — POST /whatsapp/contacts/setTag
 whatsapp.contacts.setContactVariable — POST /whatsapp/contacts/setVariable
 whatsapp.contacts.unassignContactOperator — POST /whatsapp/contacts/operators/unAssign
 whatsapp.contacts.updateContactNote — POST /whatsapp/contacts/updateNote
+whatsapp.flows.createFlow — POST /whatsapp/flows/create
+whatsapp.flows.getFlow — GET /whatsapp/flows/get  —  bot_id:string! flow_id:string!
+whatsapp.flows.getFlowBlockSchema — GET /whatsapp/flows/blockSchema  —  type:string! kinds:string action:string v:int
+whatsapp.flows.getFlowSchema — GET /whatsapp/flows/schema  —  v:int
 whatsapp.flows.getFlows — GET /whatsapp/flows  —  bot_id:string!
 whatsapp.flows.runFlow — POST /whatsapp/flows/run
 whatsapp.flows.runFlowByTrigger — POST /whatsapp/flows/runByTrigger
+whatsapp.flows.updateFlow — POST /whatsapp/flows/update
 whatsapp.tags.getTags — GET /whatsapp/tags  —  bot_id:string!
 whatsapp.templates.createTemplate — POST /whatsapp/templates
 whatsapp.templates.deleteTemplate — DELETE /whatsapp/templates/{id}  —  id:string! bot_id:string!
 whatsapp.templates.getTemplates — GET /whatsapp/templates  —  bot_id:string! name:string locale:string status:string category:string
 whatsapp.triggers.getTriggers — GET /whatsapp/triggers  —  bot_id:string!
+whatsapp.variables.createVariable — POST /whatsapp/variables/create
 whatsapp.variables.getVariables — GET /whatsapp/variables  —  bot_id:string!
